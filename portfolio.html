@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yaya Divina — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --parchment: #F5EFE4;
+    --parchment-dark: #EDE4D3;
+    --parchment-deep: #E0D5C0;
+    --copper: #A0714F;
+    --copper-light: #C4956A;
+    --copper-dark: #7A5235;
+    --ink: #2A2118;
+    --ink-mid: #4A3D2E;
+    --ink-light: #7A6B54;
+    --ink-faint: #A89880;
+    --rule: rgba(160, 113, 79, 0.2);
+    --sage: #8A9A5B;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--parchment);
+    color: var(--ink);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* grain */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding: 0 6vw;
+    position: relative;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 0 40px;
+    max-width: 900px;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 32px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    font-weight: 300;
+    line-height: 0.95;
+    color: var(--ink);
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--copper);
+    display: block;
+  }
+
+  .hero-descriptor {
+    margin-top: 36px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    font-style: italic;
+    color: var(--ink-mid);
+    line-height: 1.6;
+    max-width: 620px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-nav {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    padding: 32px 0;
+    border-top: 1px solid var(--rule);
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-nav a {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .hero-nav a:hover { color: var(--copper); }
+
+  .hero-contact {
+    position: absolute;
+    top: 40px;
+    right: 6vw;
+    text-align: right;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+
+  .hero-contact a {
+    font-size: 0.75rem;
+    color: var(--copper);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    display: block;
+  }
+
+  .hero-contact a:hover { color: var(--copper-dark); }
+
+  .hero-contact span {
+    display: block;
+    font-size: 0.65rem;
+    color: var(--ink-faint);
+    margin-top: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── SECTION SHARED ── */
+  section {
+    padding: 80px 6vw;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .section-header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 56px;
+  }
+
+  .section-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    font-weight: 300;
+    color: var(--parchment-deep);
+    line-height: 1;
+    user-select: none;
+  }
+
+  .section-title-block {}
+
+  .section-label {
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--copper);
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  /* ── DISCIPLINE 1: BRAND STRATEGY ── */
+  .strategy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--rule);
+  }
+
+  .strategy-cell {
+    background: var(--parchment);
+    padding: 36px 40px;
+  }
+
+  .strategy-cell.featured {
+    background: var(--ink);
+    grid-column: span 2;
+    padding: 48px;
+  }
+
+  .strategy-cell-label {
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 16px;
+  }
+
+  .strategy-cell.featured .strategy-cell-label {
+    color: var(--copper-light);
+  }
+
+  .strategy-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    font-style: italic;
+    color: var(--parchment);
+    line-height: 1.5;
+  }
+
+  .strategy-body {
+    font-size: 0.85rem;
+    color: var(--ink-light);
+    line-height: 1.75;
+  }
+
+  .strategy-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  /* ── DISCIPLINE 2: WRITING ── */
+  .writing-stack {
+    display: grid;
+    gap: 0;
+  }
+
+  .writing-item {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    padding: 40px 0;
+  }
+
+  .writing-item:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .writing-meta {
+    padding-right: 40px;
+  }
+
+  .writing-format {
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--copper);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .writing-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--ink-light);
+  }
+
+  .writing-content {}
+
+  .writing-excerpt {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+    color: var(--ink-mid);
+    line-height: 1.75;
+    font-style: italic;
+  }
+
+  .writing-excerpt.hero-text {
+    font-size: clamp(1.15rem, 2vw, 1.45rem);
+    color: var(--ink);
+    border-left: 2px solid var(--copper-light);
+    padding-left: 24px;
+  }
+
+  .writing-note {
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+    margin-top: 14px;
+    font-style: normal;
+  }
+
+  .writing-link {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--copper);
+    text-decoration: none;
+    border-bottom: 1px solid var(--copper-light);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .writing-link:hover { color: var(--copper-dark); border-color: var(--copper-dark); }
+
+  /* ── DISCIPLINE 3: PRODUCTION ── */
+  .production-block {
+    background: var(--parchment-dark);
+    padding: 56px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .production-stat {
+    margin-bottom: 32px;
+  }
+
+  .production-stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-weight: 300;
+    color: var(--copper);
+    line-height: 1;
+    display: block;
+  }
+
+  .production-stat-label {
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    color: var(--ink-light);
+    text-transform: uppercase;
+    margin-top: 6px;
+    display: block;
+  }
+
+  .production-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
+    color: var(--ink-mid);
+    line-height: 1.75;
+    font-style: italic;
+  }
+
+  .production-note {
+    font-size: 0.8rem;
+    color: var(--ink-light);
+    margin-top: 20px;
+    line-height: 1.65;
+    font-style: normal;
+    font-family: 'Jost', sans-serif;
+  }
+
+  /* ── DISCIPLINE 4: VOICE SYSTEMS ── */
+  .voice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--rule);
+    margin-bottom: 48px;
+  }
+
+  .voice-card {
+    background: var(--parchment);
+    padding: 36px 32px;
+  }
+
+  .voice-card-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .voice-card-descriptor {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--copper);
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .voice-card-words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .voice-word {
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--ink-light);
+    background: var(--parchment-deep);
+    padding: 4px 10px;
+  }
+
+  .voice-rule {
+    font-size: 0.78rem;
+    color: var(--ink-light);
+    font-style: italic;
+    line-height: 1.6;
+    border-top: 1px solid var(--rule);
+    padding-top: 14px;
+  }
+
+  /* ── CREDENTIALS ── */
+  .credentials-section {
+    background: var(--ink);
+  }
+
+  .credentials-section .section-number {
+    color: rgba(255,255,255,0.08);
+  }
+
+  .credentials-section .section-label {
+    color: var(--copper-light);
+  }
+
+  .credentials-section .section-title {
+    color: var(--parchment);
+  }
+
+  .cred-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 48px;
+    margin-top: 0;
+  }
+
+  .cred-item {}
+
+  .cred-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--parchment);
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .cred-org {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--copper-light);
+    margin-bottom: 12px;
+  }
+
+  .cred-detail {
+    font-size: 0.8rem;
+    color: rgba(245, 239, 228, 0.5);
+    line-height: 1.65;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 48px 6vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--ink-light);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 24px;
+  }
+
+  .footer-links a {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--copper);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--copper-dark); }
+
+  .footer-note {
+    font-size: 0.68rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .strategy-grid { grid-template-columns: 1fr; }
+    .strategy-cell.featured { grid-column: span 1; }
+    .writing-item { grid-template-columns: 1fr; gap: 16px; }
+    .writing-meta { padding-right: 0; }
+    .production-block { grid-template-columns: 1fr; gap: 36px; padding: 36px; }
+    .voice-grid { grid-template-columns: 1fr; }
+    .hero-contact { position: static; text-align: left; padding: 40px 0 0; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-contact">
+    <a href="mailto:ydivina88@gmail.com">ydivina88@gmail.com</a>
+    <span>Remote &nbsp;·&nbsp; Available Now</span>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Portfolio &nbsp;·&nbsp; Yaya Divina</p>
+    <h1 class="hero-name">
+      Language <em>is the strategy.</em>
+    </h1>
+    <p class="hero-descriptor">
+      Brand strategist, copywriter, and content leader with 10+ years building language systems that make brands legible, consistent, and trusted. From broadcast production to independent brand development — the thread is always the same: precision in voice, clarity in purpose.
+    </p>
+  </div>
+
+  <nav class="hero-nav">
+    <a href="#strategy">Brand Strategy</a>
+    <a href="#writing">Writing</a>
+    <a href="#production">Production</a>
+    <a href="#voice">Voice Systems</a>
+    <a href="#credentials">Experience</a>
+  </nav>
+</div>
+
+<!-- ── 01: BRAND STRATEGY ── -->
+<section id="strategy">
+  <div class="section-header reveal">
+    <span class="section-number">01</span>
+    <div class="section-title-block">
+      <span class="section-label">Discipline</span>
+      <h2 class="section-title">Brand Strategy</h2>
+    </div>
+  </div>
+
+  <div class="strategy-grid reveal">
+    <div class="strategy-cell featured">
+      <p class="strategy-cell-label">Positioning — The Brand Oracle</p>
+      <p class="strategy-quote">"Your brand is already saying something. The question is whether it's saying what you mean."</p>
+    </div>
+
+    <div class="strategy-cell">
+      <p class="strategy-cell-label">What the work delivers</p>
+      <h3 class="strategy-heading">Language infrastructure</h3>
+      <p class="strategy-body">Brand voice guides, messaging frameworks, and positioning statements that give founders the language they need to write consistently — long after the engagement ends.</p>
+    </div>
+
+    <div class="strategy-cell">
+      <p class="strategy-cell-label">The approach</p>
+      <h3 class="strategy-heading">Clarity, not noise</h3>
+      <p class="strategy-body">Most brands don't have a voice problem. They have a clarity problem. Every strategy engagement begins with listening — to the brand, the audience, and the gap between them.</p>
+    </div>
+
+    <div class="strategy-cell" style="grid-column: span 2;">
+      <p class="strategy-cell-label">Services delivered under The Brand Oracle</p>
+      <div style="display:flex; flex-wrap:wrap; gap: 10px; margin-top: 8px;">
+        <span style="font-size:0.75rem; color:var(--ink-light); background:var(--parchment-deep); padding: 6px 14px;">Brand Voice Guides</span>
+        <span style="font-size:0.75rem; color:var(--ink-light); background:var(--parchment-deep); padding: 6px 14px;">Messaging Frameworks</span>
+        <span style="font-size:0.75rem; color:var(--ink-light); background:var(--parchment-deep); padding: 6px 14px;">Positioning Statements</span>
+        <span style="font-size:0.75rem; color:var(--ink-light); background:var(--parchment-deep); padding: 6px 14px;">Tagline Development</span>
+        <span style="font-size:0.75rem; color:var(--ink-light); background:var(--parchment-deep); padding: 6px 14px;">Audience Targeting</span>
+        <span style="font-size:0.75rem; color:var(--ink-light); background:var(--parchment-deep); padding: 6px 14px;">Brand Audits</span>
+        <span style="font-size:0.75rem; color:var(--ink-light); background:var(--parchment-deep); padding: 6px 14px;">Client Onboarding Systems</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 02: WRITING ── -->
+<section id="writing">
+  <div class="section-header reveal">
+    <span class="section-number">02</span>
+    <div class="section-title-block">
+      <span class="section-label">Discipline</span>
+      <h2 class="section-title">Writing</h2>
+    </div>
+  </div>
+
+  <div class="writing-stack">
+
+    <div class="writing-item reveal">
+      <div class="writing-meta">
+        <span class="writing-format">Campaign Copy</span>
+        <span class="writing-brand">Spirit & Frame</span>
+      </div>
+      <div class="writing-content">
+        <p class="writing-excerpt hero-text">She didn't leave you nothing. She left you everything — the way she laughed before the punchline, the recipes she never wrote down, the stories that only came out on long drives. Spirit and Frame exists to make sure none of it disappears.</p>
+        <p class="writing-note">Mother's Day 2026 hero copy. Written for families navigating grief and legacy — people who need to feel held, not sold to.</p>
+      </div>
+    </div>
+
+    <div class="writing-item reveal">
+      <div class="writing-meta">
+        <span class="writing-format">Long-form / Editorial</span>
+        <span class="writing-brand">Spirit & Frame</span>
+      </div>
+      <div class="writing-content">
+        <p class="writing-excerpt">Every family has a Mae — the one who kept the photographs, who remembered the names, who held the threads of the story together without ever being asked. And every family also has the moment they realize she is gone, and the threads with her.</p>
+        <p class="writing-note">Excerpt from <em>Before It's Gone: A Family Memory Preservation Guide</em> — a 39-page ebook written entirely in brand voice. Available on Gumroad.</p>
+      </div>
+    </div>
+
+    <div class="writing-item reveal">
+      <div class="writing-meta">
+        <span class="writing-format">Social / Community</span>
+        <span class="writing-brand">Softly Noted</span>
+      </div>
+      <div class="writing-content">
+        <p class="writing-excerpt">A boundary is not a wall you build to keep people out. It is a door you finally learned you were allowed to close. You are not punishing anyone. You are protecting something that took a long time to grow back.</p>
+        <p class="writing-note">Wellness platform copy written for an audience in active recalibration. Warm but not soft. Clear but never cold.</p>
+      </div>
+    </div>
+
+    <div class="writing-item reveal">
+      <div class="writing-meta">
+        <span class="writing-format">Web / UX Copy</span>
+        <span class="writing-brand">The Brand Oracle</span>
+      </div>
+      <div class="writing-content">
+        <p class="writing-excerpt">The Brand Oracle was built for founders who are serious. Not loud — serious. The ones who are building something real and need the strategy to match. Ten years in broadcast production taught me that a brand without a clear voice is just noise with a logo.</p>
+        <p class="writing-note">About page opening. Direct, strategic, confident without being loud — written to earn trust from the first sentence.</p>
+        <a href="https://thebrandoracle.netlify.app" class="writing-link" target="_blank">View live site →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top: 40px;" class="reveal">
+    <a href="https://[YOUR-COPYWRITING-PORTFOLIO-URL]" class="writing-link">View full copywriting portfolio →</a>
+  </div>
+</section>
+
+<!-- ── 03: PRODUCTION ── -->
+<section id="production">
+  <div class="section-header reveal">
+    <span class="section-number">03</span>
+    <div class="section-title-block">
+      <span class="section-label">Discipline</span>
+      <h2 class="section-title">Digital Production</h2>
+    </div>
+  </div>
+
+  <div class="production-block reveal">
+    <div>
+      <div class="production-stat">
+        <span class="production-stat-number">10+</span>
+        <span class="production-stat-label">Years in content & production</span>
+      </div>
+      <div class="production-stat">
+        <span class="production-stat-number">0</span>
+        <span class="production-stat-label">Margin for off-brand language — ever</span>
+      </div>
+      <div class="production-stat">
+        <span class="production-stat-number">3</span>
+        <span class="production-stat-label">Active brands built and run independently</span>
+      </div>
+    </div>
+
+    <div>
+      <p class="production-desc">"Working at OWN trained a specific kind of discipline — the kind that comes from knowing a word in the wrong register, on the wrong platform, for the wrong audience, is not a small thing. It is the thing."</p>
+      <p class="production-note">As Senior Digital Producer at OWN: Oprah Winfrey Network, I was responsible for enforcing brand language standards across all digital content — broadcast, streaming, and digital platforms — for one of the most recognized media brands in the world. Every piece of copy that went out was reviewed against brand voice, audience, and platform context. That instinct — for precision and zero-margin accuracy — is now the standard I hold for every brand I work with.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── 04: VOICE SYSTEMS ── -->
+<section id="voice">
+  <div class="section-header reveal">
+    <span class="section-number">04</span>
+    <div class="section-title-block">
+      <span class="section-label">Discipline</span>
+      <h2 class="section-title">Voice Systems</h2>
+    </div>
+  </div>
+
+  <p style="font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-style:italic; color:var(--ink-mid); max-width:640px; margin-bottom:48px;" class="reveal">
+    A brand voice is not a tone of voice. It is a complete operating system — a set of decisions about who you speak to, what you never say, and how your words feel before they are read. The following brands were each built from the ground up, with distinct voices that hold across every touchpoint.
+  </p>
+
+  <div class="voice-grid reveal">
+
+    <div class="voice-card">
+      <span class="voice-card-descriptor">Memory &amp; Legacy</span>
+      <h3 class="voice-card-brand">Spirit &amp; Frame</h3>
+      <div class="voice-card-words">
+        <span class="voice-word">Unhurried</span>
+        <span class="voice-word">Reverent</span>
+        <span class="voice-word">Archival</span>
+        <span class="voice-word">Warm</span>
+        <span class="voice-word">Never urgent</span>
+      </div>
+      <p class="voice-rule">Hard rule: No exclamation points. Ever. Discipline in tone is the brand's signature.</p>
+    </div>
+
+    <div class="voice-card">
+      <span class="voice-card-descriptor">Wellness &amp; Boundaries</span>
+      <h3 class="voice-card-brand">Softly Noted</h3>
+      <div class="voice-card-words">
+        <span class="voice-word">Healing-forward</span>
+        <span class="voice-word">Intimate</span>
+        <span class="voice-word">Clear</span>
+        <span class="voice-word">Not confessional</span>
+      </div>
+      <p class="voice-rule">Warm but not soft. Clear but never cold. Written for people who can feel the difference instantly.</p>
+    </div>
+
+    <div class="voice-card">
+      <span class="voice-card-descriptor">Brand Strategy</span>
+      <h3 class="voice-card-brand">The Brand Oracle</h3>
+      <div class="voice-card-words">
+        <span class="voice-word">Direct</span>
+        <span class="voice-word">Strategic</span>
+        <span class="voice-word">Confident</span>
+        <span class="voice-word">Never loud</span>
+      </div>
+      <p class="voice-rule">Respects the reader's intelligence. Never oversells. The copy earns trust by not asking for it.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 05: CREDENTIALS ── -->
+<section id="credentials" class="credentials-section">
+  <div class="section-header reveal">
+    <span class="section-number">05</span>
+    <div class="section-title-block">
+      <span class="section-label">Experience</span>
+      <h2 class="section-title">Selected Work History</h2>
+    </div>
+  </div>
+
+  <div class="cred-list reveal">
+    <div class="cred-item">
+      <p class="cred-role">Senior Digital Producer</p>
+      <p class="cred-org">OWN: Oprah Winfrey Network &nbsp;·&nbsp; 2021–2024</p>
+      <p class="cred-detail">Enforced brand language standards across broadcast, streaming, and digital platforms. Zero margin for off-brand or inaccurate language. Reviewed and approved copy at scale for a globally recognized media brand.</p>
+    </div>
+
+    <div class="cred-item">
+      <p class="cred-role">Brand Strategist & Copywriter</p>
+      <p class="cred-org">The Brand Oracle &nbsp;·&nbsp; 2024–Present</p>
+      <p class="cred-detail">Full-service brand strategy and copy for small business clients across multiple industries. Voice frameworks, messaging guides, positioning, and all client-facing copy — built to outlast the engagement.</p>
+    </div>
+
+    <div class="cred-item">
+      <p class="cred-role">Brand Voice & Copy Lead</p>
+      <p class="cred-org">Spirit & Frame &nbsp;·&nbsp; 2024–Present</p>
+      <p class="cred-detail">Complete brand build: voice, website, product copy, campaign messaging, email sequences, and a 39-page ebook — all written from scratch, all held to an exacting tonal standard.</p>
+    </div>
+
+    <div class="cred-item">
+      <p class="cred-role">Brand Voice & Copy Lead</p>
+      <p class="cred-org">Softly Noted &nbsp;·&nbsp; 2024–Present</p>
+      <p class="cred-detail">All social copy, brand guide, content calendar, and posting system for a healing-forward wellness platform. Consistently holds a fine tonal line — emotionally resonant without being performative.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <span class="footer-name">Yaya Divina</span>
+  <div class="footer-links">
+    <a href="mailto:ydivina88@gmail.com">Email</a>
+    <a href="https://[YOUR-COPYWRITING-PORTFOLIO-URL]" target="_blank">Writing Portfolio</a>
+    <a href="https://thebrandoracle.netlify.app" target="_blank">The Brand Oracle</a>
+  </div>
+  <span class="footer-note">Additional samples available upon request</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
